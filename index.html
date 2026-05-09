@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podpora namiesto záchrany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple-50: #EEEDFE; --purple-100: #CECBF6; --purple-600: #534AB7; --purple-800: #3C3489; --purple-900: #26215C;
+    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-600: #0F6E56; --teal-800: #085041; --teal-900: #04342C;
+    --coral-50: #FAECE7; --coral-100: #F5C4B3; --coral-600: #993C1D; --coral-800: #712B13;
+    --amber-50: #FAEEDA; --amber-600: #854F0B; --amber-800: #633806;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-600: #5F5E5A; --gray-800: #444441;
+    --blue-50: #E6F1FB; --blue-600: #185FA5; --blue-800: #0C447C;
+    --green-50: #EAF3DE; --green-600: #3B6D11; --green-800: #27500A;
+  }
+  body { font-family: 'Inter', sans-serif; color: #2C2C2A; background: #fff; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav { background: #fff; border-bottom: 1px solid #E8E6DE; position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-logo { font-size: 15px; font-weight: 600; color: var(--purple-800); display: flex; align-items: center; gap: 8px; }
+  .nav-logo span { font-weight: 400; color: var(--gray-600); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--gray-600); transition: color .2s; }
+  .nav-links a:hover { color: var(--purple-800); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--purple-50) 0%, var(--teal-50) 100%); padding: 80px 2rem 72px; text-align: center; }
+  .hero-tag { display: inline-block; background: var(--purple-100); color: var(--purple-800); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; color: var(--purple-900); line-height: 1.2; max-width: 700px; margin: 0 auto 20px; }
+  .hero p { font-size: 18px; color: var(--gray-600); max-width: 580px; margin: 0 auto 36px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--purple-600); color: #fff; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; border: none; cursor: pointer; transition: background .2s; }
+  .btn-primary:hover { background: var(--purple-800); }
+  .btn-outline { background: #fff; color: var(--purple-800); padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; border: 1.5px solid var(--purple-600); cursor: pointer; transition: all .2s; }
+  .btn-outline:hover { background: var(--purple-50); }
+
+  /* SECTIONS */
+  section { padding: 72px 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+  .section-title { font-size: clamp(22px, 3vw, 32px); font-weight: 700; margin-bottom: 14px; line-height: 1.3; }
+  .section-lead { font-size: 17px; color: var(--gray-600); max-width: 640px; line-height: 1.75; margin-bottom: 48px; }
+
+  /* CO JE */
+  .coje-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width: 600px) { .coje-grid { grid-template-columns: 1fr; } }
+  .coje-card { border-radius: 14px; padding: 24px; }
+  .coje-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+  .coje-card ul { padding-left: 18px; font-size: 15px; line-height: 1.9; }
+  .card-red { background: #FAECE7; }
+  .card-red h3 { color: var(--coral-800); }
+  .card-red ul { color: #5C2E1C; }
+  .card-green { background: var(--green-50); }
+  .card-green h3 { color: var(--green-800); }
+  .card-green ul { color: #2A4A12; }
+
+  /* SIGNALY */
+  .signals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .signal-card { background: var(--gray-50); border-radius: 12px; padding: 20px; border-left: 4px solid var(--purple-600); }
+  .signal-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .signal-card h4 { font-size: 14px; font-weight: 600; color: var(--purple-800); margin-bottom: 6px; }
+  .signal-card p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+  /* VEKOVE OBDOBIA */
+  .ages-alt { background: var(--purple-50); }
+  .age-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .age-tab { padding: 8px 18px; border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1.5px solid var(--purple-100); background: #fff; color: var(--purple-800); transition: all .2s; }
+  .age-tab.active { background: var(--purple-600); color: #fff; border-color: var(--purple-600); }
+  .age-content { display: none; background: #fff; border-radius: 14px; padding: 28px; }
+  .age-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media(max-width: 600px) { .age-content.active { grid-template-columns: 1fr; } }
+  .age-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+  .age-col ul { padding-left: 18px; font-size: 14px; line-height: 1.9; color: var(--gray-800); }
+  .age-col.restrict h4 { color: var(--coral-800); }
+  .age-col.support h4 { color: var(--green-800); }
+
+  /* DOPADY */
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .impact-card { border-radius: 12px; padding: 20px 18px; text-align: center; }
+  .impact-card .num { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  .impact-card p { font-size: 13px; line-height: 1.5; }
+  .ic-purple { background: var(--purple-50); } .ic-purple .num { color: var(--purple-600); } .ic-purple p { color: var(--purple-800); }
+  .ic-teal { background: var(--teal-50); } .ic-teal .num { color: var(--teal-600); } .ic-teal p { color: var(--teal-800); }
+  .ic-coral { background: var(--coral-50); } .ic-coral .num { color: #C84A20; } .ic-coral p { color: var(--coral-800); }
+  .ic-amber { background: var(--amber-50); } .ic-amber .num { color: var(--amber-600); } .ic-amber p { color: var(--amber-800); }
+
+  /* SDT */
+  .needs-bg { background: var(--teal-50); }
+  .needs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media(max-width: 580px) { .needs-row { grid-template-columns: 1fr; } }
+  .need-card { background: #fff; border-radius: 14px; padding: 24px; border-top: 4px solid; }
+  .need-card.auton { border-color: var(--purple-600); }
+  .need-card.komp { border-color: var(--teal-600); }
+  .need-card.vzta { border-color: #D4537E; }
+  .need-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .need-card .sub { font-size: 13px; color: var(--gray-600); margin-bottom: 14px; }
+  .need-card p { font-size: 14px; line-height: 1.7; color: #444; }
+  .need-card .tip { margin-top: 14px; background: var(--gray-50); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--gray-800); }
+  .need-card .tip strong { display: block; font-weight: 600; margin-bottom: 2px; }
+
+  /* TIPY */
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width: 600px) { .tips-grid { grid-template-columns: 1fr; } }
+  .tip-card { background: var(--gray-50); border-radius: 12px; padding: 20px; }
+  .tip-card .tip-num { font-size: 28px; font-weight: 700; color: var(--purple-100); line-height: 1; margin-bottom: 8px; }
+  .tip-card h4 { font-size: 15px; font-weight: 600; color: var(--purple-900); margin-bottom: 6px; }
+  .tip-card p { font-size: 14px; color: var(--gray-600); line-height: 1.65; }
+
+  /* ODBORNICI */
+  .prof-bg { background: var(--blue-50); }
+  .prof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .prof-card { background: #fff; border-radius: 12px; padding: 22px; }
+  .prof-card h4 { font-size: 15px; font-weight: 600; color: var(--blue-800); margin-bottom: 10px; }
+  .prof-card ul { padding-left: 18px; font-size: 14px; line-height: 1.8; color: #333; }
+
+  /* POMOC */
+  .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .help-card { border-radius: 12px; padding: 20px; background: #fff; border: 1.5px solid var(--purple-100); }
+  .help-card h4 { font-size: 14px; font-weight: 600; color: var(--purple-800); margin-bottom: 6px; }
+  .help-card p { font-size: 13px; color: var(--gray-600); margin-bottom: 10px; line-height: 1.5; }
+  .help-card a { font-size: 13px; color: var(--purple-600); font-weight: 500; text-decoration: underline; }
+
+  /* CITATY */
+  blockquote { border-left: 4px solid var(--purple-600); padding: 16px 20px; background: var(--purple-50); border-radius: 0 10px 10px 0; margin: 24px 0; }
+  blockquote p { font-size: 16px; font-style: italic; color: var(--purple-900); line-height: 1.7; }
+  blockquote cite { font-size: 13px; color: var(--gray-600); font-style: normal; display: block; margin-top: 8px; }
+
+  /* FOOTER */
+  footer { background: var(--purple-900); color: #C8C4F0; padding: 40px 2rem; text-align: center; }
+  footer p { font-size: 14px; line-height: 1.8; max-width: 600px; margin: 0 auto; }
+  footer .footer-links { display: flex; gap: 20px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  footer .footer-links a { color: var(--purple-100); font-size: 13px; text-decoration: underline; }
+
+  .divider { height: 1px; background: var(--gray-100); margin: 0 2rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      🌱 <strong>Podpora namiesto záchrany</strong> <span>— pre rodičov a odborníkov</span>
+    </div>
+    <div class="nav-links">
+      <a href="#coje">Čo je HP</a>
+      <a href="#vek">Podľa veku</a>
+      <a href="#tipy">Tipy</a>
+      <a href="#pomoc">Kde hľadať pomoc</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Osvetový materiál · Psychológia rodičovstva</div>
+  <h1>Keď pomoc príde príliš skoro — aj to môže brzdiť rast</h1>
+  <p>Každý rodič chce pre svoje dieťa to najlepšie. Niekedy však najväčšia láska spočíva v tom, že necháme dieťa zvládnuť veci vlastnými silami — aj keď to bolí nás.</p>
+  <div class="hero-btns">
+    <a href="#coje"><button class="btn-primary">Zistiť viac</button></a>
+    <a href="#pomoc"><button class="btn-outline">Kde hľadať pomoc</button></a>
+  </div>
+</section>
+
+<!-- ČO JE HELIKOPTÉROVÉ RODIČOVSTVO -->
+<section id="coje">
+  <div class="container">
+    <div class="section-tag" style="color: var(--purple-600);">O čom hovoríme</div>
+    <h2 class="section-title">Čo je „helikoptérové" rodičovstvo?</h2>
+    <p class="section-lead">Ide o štýl, pri ktorom sa rodič intenzívne krúži nad dieťaťom — rieši za neho problémy, chráni ho pred každou ťažkosťou a zasahuje tam, kde by dieťa podľa svojho veku malo konať samo. Zámer je dobrý. Dôsledky však môžu byť iné.</p>
+
+    <blockquote>
+      <p>„Dobre mienená pomoc nie je vždy vývinovo primeraná pomoc. Kľúčová nie je miera zapojenia, ale to, či dieťaťu ponechávame priestor zažiť vlastnú schopnosť zvládnuť situáciu."</p>
+      <cite>— Poznatky z vývinovej psychológie a teórie sebaurčenia</cite>
+    </blockquote>
+
+    <div class="coje-grid">
+      <div class="coje-card card-red">
+        <h3>🚁 Zasahovanie — vývinovo neprimeraná pomoc</h3>
+        <ul>
+          <li>Riešenie konfliktov za dieťa (napr. komunikácia s učiteľom)</li>
+          <li>Rozhodovanie o výbere školy, odboru, priateľstiev</li>
+          <li>Kontrola každej úlohy, každého kroku</li>
+          <li>Ochrana pred každým zlyhaním či sklamaním</li>
+          <li>Preberanie zodpovednosti za to, čo dieťa zvládne samo</li>
+        </ul>
+      </div>
+      <div class="coje-card card-green">
+        <h3>🌱 Zdravá podpora — sprevádzanie a dôvera</h3>
+        <ul>
+          <li>Pomôcť premyslieť riešenie, nie ho poskytnúť</li>
+          <li>Povzbudiť k vlastnej komunikácii</li>
+          <li>Záujem a dostupnosť — ale na požiadanie</li>
+          <li>Zdieľanie pohľadu pri rešpekte voľby dieťaťa</li>
+          <li>Bezpečný priestor na chybu a poučenie sa z nej</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SIGNÁLY -->
+<section id="signaly">
+  <div class="container">
+    <div class="section-tag" style="color: var(--coral-600);">Na čo si dať pozor</div>
+    <h2 class="section-title">Signály, ktoré stoja za pozornosť</h2>
+    <p class="section-lead">Tieto prejavy samy osebe nie sú diagnózou. Sú skôr pozvánkou k zamysleniu — s láskou a bez sebaobviňovania.</p>
+    <div class="signals-grid">
+      <div class="signal-card">
+        <div class="icon">😰</div>
+        <h4>Úzkosť z chyby</h4>
+        <p>Dieťa sa bojí urobiť chybu a radšej sa do veci nepúšťa, ak si nie je istý výsledkom.</p>
+      </div>
+      <div class="signal-card">
+        <div class="icon">🆘</div>
+        <h4>Bezmocnosť pri výzvach</h4>
+        <p>Pri akejkoľvek prekážke ihneď hľadá pomoc rodiča namiesto pokúsiť sa o vlastné riešenie.</p>
+      </div>
+      <div class="signal-card">
+        <div class="icon">🪞</div>
+        <h4>Nízke sebavedomie</h4>
+        <p>Napriek dobrým výsledkom dieťa neverí vlastným schopnostiam — lebo ich zažíva málo.</p>
+      </div>
+      <div class="signal-card">
+        <div class="icon">📞</div>
+        <h4>Nesamostatnosť</h4>
+        <p>Dospievajúci a mladí dospelí konzultujú s rodičom každé malé rozhodnutie každý deň.</p>
+      </div>
+      <div class="signal-card">
+        <div class="icon">😤</div>
+        <h4>Vzdor alebo rezignácia</h4>
+        <p>Dieťa sa buď výrazne búri, alebo naopak pasívne prijíma, čo rodič rozhodne za neho.</p>
+      </div>
+      <div class="signal-card">
+        <div class="icon">💤</div>
+        <h4>Oslabená motivácia</h4>
+        <p>Záujem pochádza skôr z obavy z hodnotenia rodičom ako z vlastného vnútorného záujmu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VEKOVÉ OBDOBIA -->
+<section id="vek" class="ages-alt">
+  <div class="container">
+    <div class="section-tag" style="color: var(--purple-600);">Podľa veku</div>
+    <h2 class="section-title">Čo je vývinovo primerané?</h2>
+    <p class="section-lead">Miera autonómie, ktorú dieťaťu dávame, by mala rásť spolu s ním. To, čo je primerané pre šesťročného, nie je primerané pre šestnásťročného.</p>
+    <div class="age-tabs">
+      <div class="age-tab active" onclick="switchAge(this,'a1')">6–11 rokov (ZŠ)</div>
+      <div class="age-tab" onclick="switchAge(this,'a2')">12–15 rokov (ZŠ/SŠ)</div>
+      <div class="age-tab" onclick="switchAge(this,'a3')">16–19 rokov (SŠ)</div>
+      <div class="age-tab" onclick="switchAge(this,'a4')">19–26 rokov (VŠ/dospelý)</div>
+    </div>
+
+    <div id="a1" class="age-content active">
+      <div class="age-col restrict">
+        <h4>⚠️ Čo môže brzdiť</h4>
+        <ul>
+          <li>Robiť úlohy namiesto dieťaťa</li>
+          <li>Riešiť konflikty s kamarátmi za neho</li>
+          <li>Neumožniť výber záujmových krúžkov</li>
+          <li>Neponechať neštrukturovaný voľný čas</li>
+        </ul>
+      </div>
+      <div class="age-col support">
+        <h4>✅ Čo rozvíja</h4>
+        <ul>
+          <li>Nabádanie k vlastnému pokusu o riešenie</li>
+          <li>Pomoc pri premýšľaní, nie hotové odpovede</li>
+          <li>Priestor na voľnú hru a experiment</li>
+          <li>Prítomnosť — nie dohľad nad každým krokom</li>
+        </ul>
+      </div>
+    </div>
+    <div id="a2" class="age-content">
+      <div class="age-col restrict">
+        <h4>⚠️ Čo môže brzdiť</h4>
+        <ul>
+          <li>Kontrolovať každú chybu v domácej úlohe</li>
+          <li>Rozhodovať, s kým sa dieťa kamaráti</li>
+          <li>Volať učiteľom pri každom nedorozumení</li>
+          <li>Nepripustiť, že dieťa si niečo zažilo samo</li>
+        </ul>
+      </div>
+      <div class="age-col support">
+        <h4>✅ Čo rozvíja</h4>
+        <ul>
+          <li>Záujem o školu bez mikromanažmentu</li>
+          <li>Otvorené rozhovory bez okamžitého hodnotenia</li>
+          <li>Rešpektovanie vzťahov a priateľstiev</li>
+          <li>Povzbudenie riešiť konflikty vlastnými slovami</li>
+        </ul>
+      </div>
+    </div>
+    <div id="a3" class="age-content">
+      <div class="age-col restrict">
+        <h4>⚠️ Čo môže brzdiť</h4>
+        <ul>
+          <li>Voľba školy/odboru bez skutočného hlas dieťaťa</li>
+          <li>Kontrola domácich úloh a skúšok každý deň</li>
+          <li>Komunikácia so školou bez vedomia dieťaťa</li>
+          <li>Nechávanie bez priestoru na osobné rozhodnutia</li>
+        </ul>
+      </div>
+      <div class="age-col support">
+        <h4>✅ Čo rozvíja</h4>
+        <ul>
+          <li>Voľba školy/odboru je jeho rozhodnutím</li>
+          <li>Otvorený rozhovor bez okamžitého hodnotenia</li>
+          <li>Rešpektovanie vzťahov a priateľstiev</li>
+          <li>Komunikovanie obáv priamo a s dôverou</li>
+        </ul>
+      </div>
+    </div>
+    <div id="a4" class="age-content">
+      <div class="age-col restrict">
+        <h4>⚠️ Čo môže brzdiť</h4>
+        <ul>
+          <li>Riešenie vecí na úrade, v škole namiesto nich</li>
+          <li>Denný monitoring štúdia a financií</li>
+          <li>Zakazovanie rozhodnutí o štúdiu, práci, vzťahoch</li>
+          <li>Podmieňovanie vzťahu výkonom alebo poslušnosťou</li>
+        </ul>
+      </div>
+      <div class="age-col support">
+        <h4>✅ Čo rozvíja</h4>
+        <ul>
+          <li>Blízky kontakt bez riešenia ich záležitostí</li>
+          <li>Na požiadanie pohľad, nie hotové riešenie</li>
+          <li>Obavy a záujem komunikovať priamo a otvorene</li>
+          <li>Byť k dispozícii — ale nie neustále prítomný</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZÁKLADNÉ POTREBY -->
+<section id="potreby" class="needs-bg">
+  <div class="container">
+    <div class="section-tag" style="color: var(--teal-600);">Psychologické pozadie</div>
+    <h2 class="section-title">Tri potreby, ktoré každé dieťa má</h2>
+    <p class="section-lead">Psychológia dlhodobo ukazuje, že pre zdravý vývin sú kľúčové tri základné psychologické potreby. Ak sú tieto potreby dlhodobo narušované — aj z dôvodu nadmernej pomoci — môže to zanechať stopy.</p>
+    <div class="needs-row">
+      <div class="need-card auton">
+        <h3>Autonómia</h3>
+        <div class="sub">Potreba konať z vlastnej vôle</div>
+        <p>Pocit, že moje rozhodnutia sú moje — že konám v súlade so sebou, nie len preto, čo niekto chce odo mňa.</p>
+        <div class="tip"><strong>Keď je narušená:</strong> Dieťa stráca dôveru v seba, koná z obavy, nie zo záujmu. Môže sa objaviť vzdor alebo pasivita.</div>
+      </div>
+      <div class="need-card komp">
+        <h3>Kompetencia</h3>
+        <div class="sub">Potreba zažiť vlastnú účinnosť</div>
+        <p>Pocit, že zvládam výzvy. Že keď sa mi niečo podarí, je to moje — nie len výsledok rodičovskej pomoci.</p>
+        <div class="tip"><strong>Keď je narušená:</strong> Dieťa sa vyhýba výzvam, má nízke sebavedomie a pocit, že samo na nič nestačí.</div>
+      </div>
+      <div class="need-card vzta">
+        <h3>Vzťahovosť</h3>
+        <div class="sub">Potreba byť skutočne prijatý</div>
+        <p>Istota, že ma majú radi takého, aký som — nie iba keď podám výkon alebo splním očakávania.</p>
+        <div class="tip"><strong>Keď je narušená:</strong> Dieťa sa cíti milované pod podmienkou, čo zaťažuje vzťah a zvyšuje úzkosť.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOPADY -->
+<section id="dopady">
+  <div class="container">
+    <div class="section-tag" style="color: var(--coral-600);">Čo hovorí výskum</div>
+    <h2 class="section-title">Dlhodobé súvislosti</h2>
+    <p class="section-lead">Výskumy z celého sveta opakovane ukazujú, že nadmerná rodičovská kontrola súvisí s viacerými ťažkosťami. Efekty sú zvyčajne mierne, no opakovane sa potvrdzujú.</p>
+    <div class="impact-grid">
+      <div class="impact-card ic-purple">
+        <div class="num">↑</div>
+        <p>Vyššia úzkosť a ťažkosti so zvládaním záťaže</p>
+      </div>
+      <div class="impact-card ic-teal">
+        <div class="num">↓</div>
+        <p>Nižšia sebaúčinnosť a sebadôvera</p>
+      </div>
+      <div class="impact-card ic-coral">
+        <div class="num">↑</div>
+        <p>Vyhýbanie sa problémom namiesto ich riešenia</p>
+      </div>
+      <div class="impact-card ic-amber">
+        <div class="num">↓</div>
+        <p>Slabšia schopnosť samostatne regulovať stres</p>
+      </div>
+    </div>
+    <blockquote style="margin-top: 32px;">
+      <p>„Rodičia, ktorí chránia deti pred každou frustráciou, im neúmyselne berú príležitosť naučiť sa, že frustráciu zvládnuť dokážu."</p>
+      <cite>— Vývinová psychológia, princíp učenia sa zo skúsenosti</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- TIPY -->
+<section id="tipy" style="background: var(--gray-50);">
+  <div class="container">
+    <div class="section-tag" style="color: var(--purple-600);">Praktické tipy</div>
+    <h2 class="section-title">Ako podporovať a zároveň dávať priestor</h2>
+    <p class="section-lead">Nie je to o tom prestať sa zaujímať. Je to o zmene formy záujmu — od kontroly k dôvere.</p>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <h4>Pýtaj sa, neopravuj</h4>
+        <p>Namiesto „urob to takto" skús „čo ty na to? Ako by si to ty riešil?" Otázky otvárajú myslenie. Hotové odpovede ho uzatvárajú.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <h4>Nechaj chybu dohráť</h4>
+        <p>Malé zlyhania sú najsilnejší učiteľ. Ak zasiahneš vždy skôr, ako dôsledok dorazí, dieťa sa nenaučí, čo ono zvládne.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <h4>Buď k dispozícii — nie na hliadke</h4>
+        <p>„Viem, že tam som, keď ma budeš potrebovať" je silnejší odkaz ako neustály dohľad. Dostupnosť ≠ stálosť.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <h4>Rozlíš svoju úzkosť od jeho situácie</h4>
+        <p>Niekedy rodičovské zasahovanie pramení z našich vlastných obáv, nie z aktuálnej potreby dieťaťa. Je to ľudské — a stojí za zamyslenie.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <h4>Oceňuj snahu, nielen výsledok</h4>
+        <p>„Bol si odvážny, keď si to skúsil" hovorí niečo iné ako „výborne, dával si päťky." Vnútorná motivácia rastie z prvého.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <h4>Postupne odovzdávaj zodpovednosť</h4>
+        <p>Autonómia sa buduje po malých krokoch. Každý rok by malo dieťa mať o niečo viac rozhodnutí vo vlastných rukách.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRE ODBORNÍKOV -->
+<section id="odbornici" class="prof-bg">
+  <div class="container">
+    <div class="section-tag" style="color: var(--blue-600);">Pre pedagógov a psychológov</div>
+    <h2 class="section-title">Čo môžu robiť odborníci</h2>
+    <p class="section-lead">Škola je miesto, kde sa tieto dynamiky stávajú viditeľnými. Školský psychológ, výchovný poradca alebo triedny učiteľ môžu zohrávať dôležitú úlohu.</p>
+    <div class="prof-grid">
+      <div class="prof-card">
+        <h4>🧑‍🏫 Triedny učiteľ</h4>
+        <ul>
+          <li>Komunikovať s rodičom — nie za žiaka, ale o ňom</li>
+          <li>Nastaviť kultúru triedy kde je chyba OK</li>
+          <li>Povzbudiť žiaka riešiť veci samostatne</li>
+          <li>Pri rodičovských zhovoroch pomenovať dôveru v dieťa</li>
+        </ul>
+      </div>
+      <div class="prof-card">
+        <h4>🧠 Školský psychológ</h4>
+        <ul>
+          <li>Individuálna práca so žiakom na sebaúčinnosti</li>
+          <li>Konzultácie pre rodičov — bez obviňovania</li>
+          <li>Skupinové aktivity rozvíjajúce autonómiu</li>
+          <li>Mapovanie rodinného kontextu ako súčasť podpory</li>
+        </ul>
+      </div>
+      <div class="prof-card">
+        <h4>📋 Výchovný poradca</h4>
+        <ul>
+          <li>Sprevádzanie pri voľbe školy s hlasom žiaka</li>
+          <li>Poukázanie rodičom na kapacity dieťaťa</li>
+          <li>Odporučenie odbornej pomoci (CPP, súkromný psychológ)</li>
+          <li>Osvetové podujatia pre rodičov na škole</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POMOC -->
+<section id="pomoc">
+  <div class="container">
+    <div class="section-tag" style="color: var(--purple-600);">Kde hľadať pomoc</div>
+    <h2 class="section-title">Odborná podpora je k dispozícii</h2>
+    <p class="section-lead">Ak rozmýšľate, či vaše rodičovstvo funguje dobre — samotná táto otázka je znakom zodpovednosti. Odborníci sú tu bez súdenia.</p>
+    <div class="help-grid">
+      <div class="help-card">
+        <h4>🏫 CPP — Centrum pedagogicko-psychologického poradenstva</h4>
+        <p>Bezplatná poradenská pomoc pre rodičov aj deti. Nájdete ich v každom kraji.</p>
+        <a href="https://www.vudpap.sk/cpp" target="_blank">vudpap.sk/cpp →</a>
+      </div>
+      <div class="help-card">
+        <h4>📚 VÚDPaP — Výskumný ústav detskej psychológie</h4>
+        <p>Odborné materiály, metodiky a informácie pre rodičov aj školy.</p>
+        <a href="https://www.vudpap.sk" target="_blank">vudpap.sk →</a>
+      </div>
+      <div class="help-card">
+        <h4>📞 Linka dôvery — pre mladých</h4>
+        <p>Ak to ťažšie zvláda dospievajúci — Linka detskej istoty je k dispozícii 24/7.</p>
+        <a href="tel:116111">116 111 (bezplatná linka) →</a>
+      </div>
+      <div class="help-card">
+        <h4>🧑‍⚕️ Súkromný psychológ alebo rodinný terapeut</h4>
+        <p>Pri dlhodobejších ťažkostiach je individuálna terapia veľmi účinná — aj pre rodičov samotných.</p>
+        <a href="https://www.psychoterapia.sk" target="_blank">psychoterapia.sk →</a>
+      </div>
+      <div class="help-card">
+        <h4>🌐 IPčko — online pomoc pre mladých</h4>
+        <p>Bezplatná anonymná online poradňa pre dospievajúcich aj mladých dospelých.</p>
+        <a href="https://www.ipcko.sk" target="_blank">ipcko.sk →</a>
+      </div>
+      <div class="help-card">
+        <h4>🏢 Polikliniky a ambulantní psychiatri/psychológovia</h4>
+        <p>V prípade výraznejších ťažkostí (úzkosť, depresia) je možné objednať sa cez zdravotníka.</p>
+        <a href="https://www.nczisk.sk" target="_blank">nczisk.sk — zoznam odborníkov →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Tento materiál bol vytvorený na osvetové a edukačné účely. Nenahrádza individuálnu psychologickú pomoc. Ak máte obavy o seba alebo dieťa, neváhajte sa obrátiť na odborníka.</p>
+  <div class="footer-links">
+    <a href="https://www.vudpap.sk">VÚDPaP</a>
+    <a href="https://www.vudpap.sk/cpp">Centrá PPP</a>
+    <a href="https://www.ipcko.sk">IPčko</a>
+    <a href="tel:116111">Linka detskej istoty</a>
+  </div>
+</footer>
+
+<script>
+function switchAge(tab, id) {
+  document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.age-content').forEach(c => c.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
